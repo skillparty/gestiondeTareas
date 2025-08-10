@@ -1,0 +1,10 @@
+.navbar { position:sticky; top:0; z-index:30; background: var(--color-bg-alt); display:flex; justify-content:space-between; align-items:center; padding:.75rem 1rem; box-shadow: var(--shadow-sm); gap:1rem; }
+.brand { font-weight:700; letter-spacing:.5px; }
+.brand span { color: var(--color-primary); }
+.links { display:flex; gap:.5rem; }
+.links a { padding:.45rem .75rem; border-radius: var(--radius-sm); font-size:.8rem; font-weight:500; opacity:.85; }
+.links a.active, .links a:hover { background: var(--color-surface); opacity:1; }
+.right { display:flex; align-items:center; gap:.5rem; }
+.userBox { display:flex; align-items:center; gap:.5rem; }
+.avatar { width:34px; height:34px; border-radius:50%; background: var(--color-primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; }
+.iconBtn { padding:.45rem; }

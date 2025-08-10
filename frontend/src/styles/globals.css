@@ -1,0 +1,26 @@
+@import './variables.css';
+* { box-sizing: border-box; }
+html, body, #root { height:100%; }
+body { margin:0; font-family: var(--font-sans); background: var(--color-bg); color: var(--color-text); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-primary); color:#fff; }
+a { color: inherit; text-decoration:none; }
+img { max-width:100%; display:block; }
+
+.fade-in { animation: fade .3s ease; }
+@keyframes fade { from { opacity:0; transform: translateY(4px);} }
+
+.container { width:100%; max-width: 1280px; margin:0 auto; padding: 1.25rem; }
+
+.grid { display:grid; gap:1rem; }
+.flex { display:flex; }
+.flex.center { align-items:center; }
+.flex.between { justify-content:space-between; }
+.flex.gap { gap:.75rem; }
+
+button { font: inherit; cursor:pointer; }
+input, textarea, select { font: inherit; }
+
+::-webkit-scrollbar { width:8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }

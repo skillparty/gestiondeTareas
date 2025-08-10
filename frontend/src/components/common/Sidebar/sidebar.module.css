@@ -1,0 +1,8 @@
+.sidebar { position:sticky; top:0; height:100vh; background: var(--color-bg-alt); display:flex; flex-direction:column; padding:1rem .75rem; gap:1rem; box-shadow: var(--shadow-sm); }
+.section { display:flex; flex-direction:column; gap:.25rem; }
+.section a { padding:.6rem .75rem; border-radius: var(--radius-sm); font-size:.8rem; font-weight:500; opacity:.85; }
+.section a.active, .section a:hover { background: var(--color-surface); opacity:1; }
+.badge { background: var(--color-primary); color:#fff; font-size:.6rem; padding:.15rem .4rem; border-radius:999px; margin-left:.4rem; }
+.meta { margin-top:auto; display:grid; grid-template-columns: repeat(3,1fr); gap:.5rem; }
+.meta div { background: var(--color-surface); padding:.5rem .4rem; border-radius: var(--radius-sm); text-align:center; }
+.meta span { display:block; font-size:.55rem; opacity:.6; text-transform:uppercase; letter-spacing:.5px; }

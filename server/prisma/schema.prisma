@@ -1,0 +1,109 @@
+// Prisma schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enums (lowercase tokens to match provided SQL logical values)
+enum TaskStatus {
+  pending
+  in_progress
+  completed
+  cancelled
+}
+
+enum TaskPriority {
+  low
+  medium
+  high
+  urgent
+}
+
+model User {
+  id            String        @id @default(uuid()) @db.Uuid
+  email         String        @unique
+  passwordHash  String        @map("password_hash")
+  name          String
+  avatarUrl     String?       @map("avatar_url")
+  emailVerified Boolean       @default(false) @map("email_verified")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  tasks         Task[]
+  categories    Category[]
+  tags          Tag[]
+  comments      TaskComment[]
+  @@map("users")
+}
+
+model Category {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  color     String   @default("#3B82F6")
+  icon      String   @default("folder")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String   @db.Uuid
+  tasks     Task[]
+  @@unique([name, userId])
+  @@map("categories")
+}
+
+model Task {
+  id          String        @id @default(uuid()) @db.Uuid
+  title       String
+  description String?
+  status      TaskStatus    @default(pending)
+  priority    TaskPriority  @default(medium)
+  dueDate     DateTime?     @map("due_date")
+  completedAt DateTime?     @map("completed_at")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+  user        User          @relation(fields: [userId], references: [id])
+  userId      String        @db.Uuid
+  category    Category?     @relation(fields: [categoryId], references: [id])
+  categoryId  String?       @db.Uuid
+  tags        TaskTag[]
+  comments    TaskComment[]
+  @@map("tasks")
+}
+
+model Tag {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  color     String   @default("#6B7280")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String   @db.Uuid
+  tasks     TaskTag[]
+  @@unique([name, userId])
+  @@map("tags")
+}
+
+// Join table representation for M:N between Task and Tag
+model TaskTag {
+  task   Task  @relation(fields: [taskId], references: [id])
+  taskId String @db.Uuid
+  tag    Tag   @relation(fields: [tagId], references: [id])
+  tagId  String @db.Uuid
+
+  @@id([taskId, tagId])
+  @@map("task_tags")
+}
+
+model TaskComment {
+  id        String   @id @default(uuid()) @db.Uuid
+  content   String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  task      Task     @relation(fields: [taskId], references: [id])
+  taskId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String   @db.Uuid
+  @@map("task_comments")
+}

@@ -1,0 +1,8 @@
+.btn { --_bg: var(--color-primary); --_color:#fff; border:none; background:var(--_bg); color:var(--_color); font-weight:500; padding:.65rem 1rem; border-radius: var(--radius-sm); display:inline-flex; align-items:center; gap:.5rem; cursor:pointer; font-size:.9rem; line-height:1; transition: var(--transition); }
+.btn:hover { filter: brightness(1.1); }
+.btn:active { transform: translateY(1px); }
+.btn.outline { background: transparent; border:1px solid var(--color-primary); color: var(--color-primary); }
+.btn.danger { --_bg: var(--color-danger); }
+.btn.secondary { --_bg: var(--color-surface); --_color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-border); }
+.btn.sm { padding:.45rem .75rem; font-size:.75rem; }
+.btn.lg { padding:.85rem 1.25rem; font-size:1rem; }
